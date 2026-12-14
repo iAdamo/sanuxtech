@@ -1,5 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** Wait for entrance animations to finish, so axe checks the colours people end up seeing. */
+async function settled(page: Page) {
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+}
 
 const ROUTES = ["/", "/products", "/products/companiescenter", "/products/workrant", "/products/rada", "/products/spotryte", "/build", "/company", "/contact"];
 
@@ -10,6 +15,7 @@ test.describe("every page", () => {
       expect(res?.status()).toBe(200);
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator("a.skip-link, a[href='#main']").first()).toBeAttached();
+      await settled(page);
       const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
       expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
     });
@@ -19,6 +25,7 @@ test.describe("every page", () => {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await settled(page);
     const results = await new AxeBuilder({ page }).withTags(["wcag2aa"]).analyze();
     expect(results.violations).toEqual([]);
   });
@@ -53,7 +60,8 @@ test.describe("products (AC-01 to AC-05)", () => {
 
   test("filters narrow the list and survive a reload", async ({ page }) => {
     await page.goto("/products");
-    await page.getByRole("group", { name: "Status" }).getByText("Live").click();
+    // The radio covers its chip, so act on the radio itself, as a keyboard or screen reader would.
+    await page.getByRole("group", { name: "Status" }).getByRole("radio", { name: /^Live/ }).check();
     await expect(page).toHaveURL(/status=live/);
     await expect(page.getByRole("link", { name: /CompaniesCenter/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /WorkRant/ })).toHaveCount(0);
