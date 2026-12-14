@@ -1,0 +1,7 @@
+#!/bin/sh
+# Gate: fast checks only (unit tests run in about a second).
+# Slow checks (build, e2e, Lighthouse) run in CI and in `pnpm verify`.
+set -e
+pnpm -s content:check
+pnpm -s typecheck
+pnpm -s test

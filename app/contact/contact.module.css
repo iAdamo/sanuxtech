@@ -1,0 +1,32 @@
+.layout {
+  display: grid;
+  gap: 3rem;
+  padding-bottom: var(--section);
+}
+
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 36rem) minmax(0, 18rem);
+    justify-content: space-between;
+  }
+}
+
+.aside {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.heading {
+  font-size: var(--step-0);
+  font-weight: 620;
+  margin-bottom: 0.3rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}

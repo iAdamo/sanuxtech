@@ -1,0 +1,13 @@
+# Sectors group products on /products and /company (PRD section 08).
+- slug: commerce
+  name: Commerce and marketplaces
+  description: Helping buyers find sellers, services and stock.
+- slug: work
+  name: Work
+  description: Making workplaces easier to see from the inside.
+- slug: safety
+  name: Public safety
+  description: Getting help and warnings to people faster.
+- slug: health
+  name: Health
+  description: Making medical information easier to understand.
