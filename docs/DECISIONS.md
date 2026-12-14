@@ -21,7 +21,7 @@ product brand colours.
 
 - **Next.js 16, not 15.** 16 was the current stable release when built. Same App Router model as the PRD.
 - **Plain CSS Modules and custom properties, no Tailwind.** Fewer dependencies, tokens checked by a test.
-- **MDX in the repo, not a CMS (Q-05).** Publishing is a commit and an automatic Vercel rebuild. That
+- **MDX in the repo, not a CMS (Q-05).** Publishing is a commit and an automatic Cloudflare rebuild. That
   meets "no code change" but not "no deploy" in AC-12. If Adam needs non-developers to publish, a CMS
   is the upgrade; the swap point is `services/content/index.ts`.
 - **USD/NGN line.** The PRD says clients never see naira on the site (section 07) and also suggests a
@@ -33,6 +33,11 @@ product brand colours.
   "within one working day" (thanks page after paying) are my wording. Adam to confirm or change.
 - **Analytics are optional.** Plausible loads only when `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set. No cookies.
 - **No product prices in structured data.** The PRD doesn't give any, and an invented one is worse than none.
+
+- **Hosting: Cloudflare Workers, not Vercel (Adam, 14 Dec 2026).** The PRD named Vercel. Adam
+  chose Cloudflare: the repo was already connected there, and Vercel's free plan doesn't allow
+  commercial sites. The OpenNext adapter runs the same Next.js app as a Worker. Request-time
+  code reads a bundled content snapshot because Workers have no disk. Images are unoptimized.
 
 ## Review findings left for later
 

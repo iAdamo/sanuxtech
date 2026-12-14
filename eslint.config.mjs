@@ -5,7 +5,7 @@ const config = [
   ...nextVitals,
   ...nextTs,
   {
-    ignores: [".next/**", "node_modules/**", "out/**", "playwright-report/**", "test-results/**", "evals/results/**", "next-env.d.ts"],
+    ignores: [".next/**", "node_modules/**", "out/**", "playwright-report/**", "test-results/**", "evals/results/**", "next-env.d.ts", ".open-next/**", ".wrangler/**"],
   },
 ];
 

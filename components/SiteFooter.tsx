@@ -1,12 +1,12 @@
 import Link from "next/link";
-import type { Product } from "@/contracts/product";
+import type { ProductFrontmatter } from "@/contracts/product";
 import type { SiteSettings } from "@/contracts/site";
 import { productUrl } from "@/services/content/status";
 import { Logo } from "./Logo";
 import { OutboundLink } from "./OutboundLink";
 import styles from "./SiteFooter.module.css";
 
-export function SiteFooter({ site, products, labVisible }: { site: SiteSettings; products: Product[]; labVisible: boolean }) {
+export function SiteFooter({ site, products, labVisible }: { site: SiteSettings; products: ProductFrontmatter[]; labVisible: boolean }) {
   const year = new Date().getFullYear();
   return (
     <footer className={styles.footer}>

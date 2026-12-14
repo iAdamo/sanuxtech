@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
-import { getSite } from "@/services/content";
+import { getRuntimeSite as getSite } from "@/services/content/runtime";
 import { buttonClass } from "@/components/button";
 import { serverEnv } from "@/services/config/env";
 import { referenceKey, verifyReference } from "@/services/payments/reference";

@@ -12,3 +12,11 @@ Reads `content/`, validates it against `contracts/`, and hands pages typed data.
 Drafts render in `next dev`, or when built with `CONTENT_INCLUDE_DRAFTS=1`. Never in a normal production build.
 
 Tests: `load.test.ts` (fixtures in a temp dir, plus the real content), `status.test.ts`.
+
+## Request-time content (Cloudflare Workers)
+
+A Worker has no disk, so code that runs on request (API routes, `/build/thanks`,
+the shared layout, `lib/site-url.ts`) imports from `runtime.ts`, which reads
+`snapshot.generated.json`. `pnpm build` regenerates it, and `snapshot.test.ts`
+fails if the committed copy is out of date: run `pnpm content:snapshot`.
+Prerendered pages keep using `index.ts` and the disk.

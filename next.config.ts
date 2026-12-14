@@ -11,7 +11,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  // Cloudflare Workers has no built-in Next.js image optimizer and the Images
+  // binding is metered, so screenshots ship pre-sized (WebP/AVIF) and unoptimized.
+  images: { unoptimized: true },
   // Content files are read from disk at build time; make sure they ship with server functions too.
   outputFileTracingIncludes: { "/**": ["./content/**/*"] },
   async headers() {

@@ -3,12 +3,12 @@
  * SoftwareApplication per product, Article per Lab post.
  * Pure functions so they're unit-tested without rendering.
  */
-import type { Product } from "@/contracts/product";
+import type { Product, ProductFrontmatter } from "@/contracts/product";
 import type { LabPost } from "@/contracts/lab";
 import type { SiteSettings } from "@/contracts/site";
 import { productUrl } from "@/services/content/status";
 
-export function organizationJsonLd(site: SiteSettings, products: Product[]) {
+export function organizationJsonLd(site: SiteSettings, products: ProductFrontmatter[]) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",

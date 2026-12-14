@@ -1,6 +1,6 @@
 # Architecture
 
-One Next.js app (App Router, React Server Components), deployed to Vercel. No database,
+One Next.js app (App Router, React Server Components), deployed to Cloudflare Workers through OpenNext (see `DEPLOY.md`). No database,
 no separate backend (PRD section 10). Pages are static; three route handlers do the dynamic work.
 
 ```
@@ -50,6 +50,6 @@ no separate backend (PRD section 10). Pages are static; three route handlers do 
 ## Known limits (v1, by design)
 
 - In-memory rate limit and webhook de-duplication are per server instance. Fine at this volume;
-  a shared store (Upstash or Vercel KV) is the upgrade. Details in each service README.
-- Publishing content needs a commit (Vercel rebuilds). AC-12 says "without a code deploy"; a content
+  a shared store (Cloudflare KV, Durable Objects or rate limiting rules) is the upgrade. Details in each service README.
+- Publishing content needs a commit (Cloudflare rebuilds). AC-12 says "without a code deploy"; a content
   commit is not a code change, but it is a deploy. A CMS would remove that. See `DECISIONS.md` (Q-05).
