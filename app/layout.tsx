@@ -6,7 +6,11 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
 import { THEME_INIT_SCRIPT } from "@/components/theme";
-import { getShippableProducts, getSite, isLabVisible } from "@/services/content";
+import {
+  getRuntimeShippableProducts as getShippableProducts,
+  getRuntimeSite as getSite,
+  isRuntimeLabVisible as isLabVisible,
+} from "@/services/content/runtime";
 import { organizationJsonLd } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
 import { joinNames } from "@/lib/list";

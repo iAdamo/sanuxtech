@@ -1,7 +1,7 @@
 # Editing content
 
 All copy, prices and settings live in `content/`. Run `pnpm content:check` after any edit: it names
-the file and field of every problem. Commit and push; Vercel rebuilds the site.
+the file and field of every problem. Commit and push; Cloudflare rebuilds the site.
 
 ## Add a product (about 10 minutes)
 

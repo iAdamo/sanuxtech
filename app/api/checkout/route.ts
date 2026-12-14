@@ -1,6 +1,6 @@
 import { startCheckout } from "@/services/payments/checkout";
 import { serverEnv } from "@/services/config/env";
-import { getFixedPackages, getSite } from "@/services/content";
+import { getRuntimeFixedPackages as getFixedPackages, getRuntimeSite as getSite } from "@/services/content/runtime";
 import { logEvent } from "@/services/analytics/log";
 import { createRateLimiter } from "@/services/inquiries/rate-limit";
 import { BodyError, clientKey, json, readJson } from "@/services/http/request";

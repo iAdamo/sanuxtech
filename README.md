@@ -5,7 +5,7 @@ The company site for Sanux Technologies Ltd: a house of brands. It presents the 
 "Build with Sanux", and hosts the Lab once it has articles.
 
 Built from `Sanux_Website_PRD_v1` (5 Dec 2026). Next.js App Router, MDX content in the repo,
-Paystack for payments, Resend for email, Vercel for hosting.
+Paystack for payments, Resend for email, Cloudflare Workers for hosting.
 
 ## Run it
 
@@ -47,14 +47,16 @@ pnpm build && pnpm start --port 3100 &     # then, in another shell:
 BASE_URL=http://localhost:3100 pnpm eval
 ```
 
-## Deploy (Vercel)
+## Deploy (Cloudflare Workers)
 
-1. Import the repo in Vercel. Framework preset: Next.js. No build settings to change.
-2. Add the variables from `.env.example` (Production and Preview). Use `sk_test_` keys on Preview.
-3. In the Paystack dashboard, set the webhook URL to `https://sanuxtech.com/api/paystack/webhook`.
-4. Run `pnpm launch:check` before pointing the domain. It lists every placeholder left.
+```bash
+pnpm cf:preview    # build and run the Worker locally
+pnpm cf:deploy     # build and deploy (needs `wrangler login`)
+```
 
-Publishing a product or Lab post is a commit to `content/`; Vercel rebuilds on push.
+Dashboard setup, build commands and variables: `docs/DEPLOY.md`.
+
+Publishing a product or Lab post is a commit to `content/`; Cloudflare rebuilds on push.
 See `docs/CONTENT.md`.
 
 ## Where things are

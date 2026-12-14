@@ -1,0 +1,169 @@
+{
+  "site": {
+    "name": "Sanux",
+    "legalName": "Sanux Technologies Ltd",
+    "url": "https://sanuxtech.com",
+    "location": "Lagos, Nigeria",
+    "contactEmail": "hello@sanuxtech.com",
+    "contactEmailPlaceholder": true,
+    "pricing": {
+      "usdToNgn": 1500,
+      "rateUpdatedOn": "2026-12-14",
+      "placeholder": true
+    },
+    "lab": {
+      "minPublishedPosts": 1
+    }
+  },
+  "products": [
+    {
+      "name": "CompaniesCenter",
+      "slug": "companiescenter",
+      "tagline": "A marketplace connecting buyers and sellers.",
+      "status": "live",
+      "statusNote": "v2 in build",
+      "sector": "commerce",
+      "domain": "companiescenter.com",
+      "order": 10,
+      "brand": {
+        "color": "#102343",
+        "onColor": "#DEAE60",
+        "placeholder": false
+      },
+      "media": [],
+      "draftCopy": true
+    },
+    {
+      "name": "WorkRant",
+      "slug": "workrant",
+      "tagline": "Honest, anonymous accounts of what work is really like.",
+      "status": "beta",
+      "sector": "work",
+      "domain": "workrant.app",
+      "order": 20,
+      "brand": {
+        "color": "#2B2D42",
+        "onColor": "#FFFFFF",
+        "placeholder": true
+      },
+      "media": [],
+      "draftCopy": true
+    },
+    {
+      "name": "Rada",
+      "slug": "rada",
+      "tagline": "Community safety and emergency alerts for Nigeria.",
+      "status": "coming-soon",
+      "sector": "safety",
+      "domain": "rada.com.ng",
+      "order": 30,
+      "brand": {
+        "color": "#C8102E",
+        "onColor": "#FFFFFF",
+        "placeholder": true
+      },
+      "media": [],
+      "draftCopy": true
+    },
+    {
+      "name": "SpotRyte",
+      "slug": "spotryte",
+      "tagline": "Find which store has it, and at what price.",
+      "status": "building",
+      "sector": "commerce",
+      "domain": "spotryte.com",
+      "order": 40,
+      "brand": {
+        "color": "#0B6E69",
+        "onColor": "#FFFFFF",
+        "placeholder": true
+      },
+      "media": [],
+      "draftCopy": true
+    },
+    {
+      "name": "ResultLens",
+      "slug": "resultlens",
+      "tagline": "Lab results, explained in plain language.",
+      "status": "concept",
+      "sector": "health",
+      "order": 90,
+      "brand": {
+        "color": "#4B5563",
+        "onColor": "#FFFFFF",
+        "placeholder": true
+      },
+      "media": [],
+      "draftCopy": true
+    }
+  ],
+  "packages": [
+    {
+      "kind": "fixed",
+      "name": "Landing page",
+      "slug": "landing-page",
+      "summary": "One fast, accessible marketing page for a product or launch, designed, built and deployed.",
+      "priceUsd": 1200,
+      "timeline": "About 2 weeks",
+      "deliverables": [
+        "Page design in light and dark",
+        "Built with Next.js and deployed to your domain",
+        "Contact or waitlist form wired to your inbox",
+        "Search basics, social sharing images and analytics"
+      ],
+      "order": 10,
+      "placeholder": true,
+      "body": ""
+    },
+    {
+      "kind": "fixed",
+      "name": "MVP sprint",
+      "slug": "mvp-sprint",
+      "summary": "A focused build of the first working version of your product, scoped together before we start.",
+      "priceUsd": 6000,
+      "timeline": "About 6 weeks",
+      "deliverables": [
+        "Scope workshop and a written spec",
+        "Web app with sign-in, the core flow and an admin view",
+        "Deployed to production with monitoring",
+        "Handover notes and a walkthrough"
+      ],
+      "order": 20,
+      "placeholder": true,
+      "body": ""
+    },
+    {
+      "kind": "fixed",
+      "name": "Invoice automation setup",
+      "slug": "invoice-automation",
+      "summary": "Invoices arriving by email or in a shared folder are read, checked and logged without anyone typing them in.",
+      "priceUsd": 2500,
+      "timeline": "About 3 weeks",
+      "deliverables": [
+        "Intake from an email inbox and a shared drive folder",
+        "AI extraction of vendor, number, dates, currency and totals",
+        "Duplicate detection, and a check that subtotal, discount, tax and total add up",
+        "Clean rows in your spreadsheet, with a review queue for anything that fails a check"
+      ],
+      "order": 30,
+      "placeholder": true,
+      "body": ""
+    },
+    {
+      "kind": "custom",
+      "name": "Custom engagement",
+      "slug": "custom",
+      "summary": "Larger work, or work whose shape isn't clear yet. Send a brief and we reply with questions and a quote.",
+      "timeline": "Agreed together",
+      "deliverables": [
+        "A reply to your brief within two working days",
+        "A written scope and a fixed quote",
+        "Work starts once you accept the quote"
+      ],
+      "order": 100,
+      "placeholder": true,
+      "body": ""
+    }
+  ],
+  "publishedLabPosts": 0
+}

@@ -20,6 +20,6 @@ Status as of 14 Dec 2026, branch `iAdamo/build-site-v1-63ee9583`.
 | AC-09 | Custom brief opens an email conversation, no payment | Pass in dev (console mail); Resend not tried with a real key | `services/inquiries/handle.ts`, `handle.test.ts`; Reply-To is the client |
 | AC-10 | Company page, honestly sized | Pass | `app/company/page.tsx`: what we're for, sectors, how we work, talk to us. Copy is marked draft. No team, careers or press sections |
 | AC-11 | Lab index and article render server-side with OG images | Pass with drafts on; Lab is hidden in production until a post is published (Q-06) | Drafts build (`CONTENT_INCLUDE_DRAFTS=1`) served `/lab` and the post with Article JSON-LD and an OG image |
-| AC-12 | New product or Lab post without a code deploy | Partial | Adding a product or post is a content file only, no code change. It still needs a commit and a Vercel rebuild. See `DECISIONS.md` (Q-05) |
+| AC-12 | New product or Lab post without a code deploy | Partial | Adding a product or post is a content file only, no code change. It still needs a commit and a Cloudflare rebuild. See `DECISIONS.md` (Q-05) |
 | AC-13 | Core Web Vitals on throttled mobile | Written, not run | `evals/lighthouse.ts` (perf 0.9, a11y 1, LCP 2.5 s, CLS 0.1) runs in CI. No browser here to measure |
 | AC-14 | Correct in light and dark | Pass for colour contrast; visual check not run | `services/design/contrast.test.ts` checks every text and control pair in both themes against WCAG AA; e2e runs axe in dark mode |

@@ -10,14 +10,18 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "pnpm content:snapshot && next build",
     "start": "next start",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "content:check": "node --experimental-strip-types scripts/check-content.ts",
+    "content:snapshot": "node --experimental-strip-types scripts/snapshot-content.ts",
     "launch:check": "node --experimental-strip-types scripts/check-content.ts --launch",
     "eval": "node --experimental-strip-types evals/lighthouse.ts",
     "verify": "pnpm content:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e",
@@ -36,6 +40,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@opennextjs/cloudflare": "1.21.0",
     "@playwright/test": "^1.66.0",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",
@@ -45,6 +50,7 @@
     "eslint-config-next": "16.5.1",
     "lighthouse": "^13.8.0",
     "typescript": "5.9.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
   }
 }
