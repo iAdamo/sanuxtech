@@ -1,0 +1,35 @@
+.strip {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.5rem 0 0;
+  margin-top: 3rem;
+  border-top: 1px dashed var(--rule-strong);
+}
+
+.title {
+  font-size: var(--step-0);
+  font-weight: 600;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.tagline {
+  color: var(--graphite);
+}
