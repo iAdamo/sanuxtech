@@ -60,13 +60,16 @@ test.describe("products (AC-01 to AC-05)", () => {
 
   test("filters narrow the list and survive a reload", async ({ page }) => {
     await page.goto("/products");
+    // The site nav also links every product, so look only inside the product list.
+    const list = page.getByRole("region", { name: "All products" });
     // The radio covers its chip, so act on the radio itself, as a keyboard or screen reader would.
     await page.getByRole("group", { name: "Status" }).getByRole("radio", { name: /^Live/ }).check();
     await expect(page).toHaveURL(/status=live/);
-    await expect(page.getByRole("link", { name: /CompaniesCenter/ })).toBeVisible();
-    await expect(page.getByRole("link", { name: /WorkRant/ })).toHaveCount(0);
+    await expect(list.getByRole("link", { name: /CompaniesCenter/ })).toBeVisible();
+    await expect(list.getByRole("link", { name: /WorkRant/ })).toHaveCount(0);
     await page.reload();
-    await expect(page.getByRole("link", { name: /WorkRant/ })).toHaveCount(0);
+    await expect(list.getByRole("link", { name: /CompaniesCenter/ })).toBeVisible();
+    await expect(list.getByRole("link", { name: /WorkRant/ })).toHaveCount(0);
   });
 });
 
