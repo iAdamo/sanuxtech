@@ -1,0 +1,178 @@
+.hero {
+  padding-top: clamp(3.5rem, 2rem + 7vw, 9rem);
+  padding-bottom: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+}
+
+/* The signature: the thesis set wide and large. Everything else stays quiet. */
+.headline {
+  font-size: var(--step-hero);
+  font-weight: 680;
+  font-stretch: 118%;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  max-width: 11ch;
+}
+
+.heroBody {
+  margin-top: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+  display: grid;
+  gap: 1.75rem;
+}
+
+@media (min-width: 60rem) {
+  .heroBody {
+    grid-template-columns: minmax(0, 34rem) auto;
+    align-items: end;
+    justify-content: space-between;
+  }
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sectionHead {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 52rem) {
+  .sectionHead {
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    column-gap: 2rem;
+  }
+
+  .sectionNote {
+    justify-self: end;
+    text-align: right;
+  }
+}
+
+.sectionNote {
+  color: var(--graphite);
+  max-width: 40ch;
+}
+
+/*
+ * Build band: the client path reads as a separate door.
+ * On the light theme it uses the dark theme's tokens, so every component
+ * inside (buttons, links, focus ring) is correct without special cases.
+ * The values must match :root[data-theme="dark"] in globals.css;
+ * services/design/contrast.test.ts checks that they do.
+ * On the dark theme it stays dark and sits on the raised surface instead.
+ */
+.build {
+  --ink: #ecece7;
+  --paper: #101114;
+  --surface: #17181c;
+  --graphite: #a2a6ae;
+  --rule: #2a2c31;
+  --rule-strong: #43464d;
+  --control-border: #6b6f78;
+  --accent: #8ea2ff;
+  --accent-ink: #0b0d1a;
+  --focus: #8ea2ff;
+  color-scheme: dark;
+  background: var(--paper);
+  color: var(--ink);
+  padding-block: var(--section);
+}
+
+:global(:root[data-theme="dark"]) .build {
+  background: var(--surface);
+  border-block: 1px solid var(--rule);
+}
+
+.buildInner {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 60rem) {
+  .buildInner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 4rem;
+  }
+
+  .buildActions {
+    grid-column: 2;
+  }
+}
+
+.buildLead {
+  margin-top: 1rem;
+  color: var(--graphite);
+  max-width: 40ch;
+}
+
+.packages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.packages li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.packageName {
+  font-weight: 580;
+}
+
+.packagePrice {
+  color: var(--graphite);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.buildActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.75rem;
+  border-top: 1px solid var(--ink);
+  padding-top: 1.75rem;
+}
+
+@media (min-width: 52rem) {
+  .posts {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+  }
+}
+
+.postLink {
+  font-size: var(--step-2);
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.postLink:hover {
+  text-decoration: underline;
+}
+
+.postSummary {
+  margin-top: 0.5rem;
+  color: var(--graphite);
+  max-width: 52ch;
+}

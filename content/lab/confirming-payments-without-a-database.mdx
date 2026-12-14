@@ -1,0 +1,52 @@
+---
+title: Confirming a payment without trusting the browser, or keeping a database
+slug: confirming-payments-without-a-database
+summary: How Build with Sanux takes Paystack payments with no orders table, and why a valid Paystack signature alone isn't enough.
+author: Adam Babatunde Sanusi
+date: 2026-12-14
+tags: [payments, paystack, security]
+products: []
+draft: true
+---
+
+Build with Sanux sells a few fixed-scope packages. You pick one, pay through Paystack, and we start. The site has no database, no accounts and no admin panel, on purpose: it is a content site with three small server routes. That raised a question worth writing down. When Paystack tells us a payment happened, how do we know it was a payment we asked for, for the right amount?
+
+## The browser never confirms anything
+
+After paying, Paystack sends the buyer back to our thanks page. It would be easy to read the query string there and say "payment received". We don't. Anyone can type that URL. The thanks page says we are confirming the payment and nothing more.
+
+Confirmation comes from Paystack's webhook: a server-to-server request to `/api/paystack/webhook`. That is the only place an order becomes real.
+
+## A Paystack signature proves less than you think
+
+Every webhook carries a signature, an HMAC-SHA512 of the raw request body. We check it against the exact bytes we received, before parsing anything, because re-serialising JSON changes the bytes and breaks the match.
+
+A valid signature tells us the event came from Paystack. It does not tell us we started that transaction. Paystack's public key is, by design, public. Someone could start their own transaction against our account with any reference and any amount, pay a few naira, and Paystack would send us a perfectly signed `charge.success`. If the webhook trusted that, a 100 naira payment could look like a $6,000 package.
+
+## Put the order in the reference
+
+With no orders table, the order has to travel with the payment. Paystack echoes back the reference we send when we start a transaction, so the reference carries the order:
+
+```text
+snx.<package>.<amount-in-kobo>.<issued-at>.<nonce>.<signature>
+```
+
+The signature is an HMAC-SHA256 over the other five parts, keyed with a secret derived from our Paystack secret key. Only our server can make a valid one.
+
+When the webhook arrives we check, in order:
+
+1. The Paystack signature is valid.
+2. The event is `charge.success`.
+3. The reference carries our signature.
+4. The status is `success` and the currency is NGN.
+5. The amount Paystack charged equals the amount inside the reference.
+
+Anything that fails steps 3 to 5 is not an order. It goes to our inbox as "needs a look", and we check the Paystack dashboard by hand.
+
+## Prices never come from the browser
+
+The checkout form sends one thing that matters: which package. The server looks up the US dollar price in our content files, converts it to kobo at the rate we set, and signs that amount into the reference. A tampered request can choose a different package. It can't choose a different price.
+
+## What this doesn't do yet
+
+Duplicate webhooks are caught by a list held in memory, which resets when the server restarts. A retried webhook after a restart sends us a second "paid" email for the same reference. That costs us a moment of checking, never money, and it is the trigger for adding a small table when volume justifies it.

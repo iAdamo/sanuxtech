@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm content:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+        env:
+          # Fake secrets prove none of them leak into browser bundles or prerendered pages.
+          PAYSTACK_SECRET_KEY: sk_test_ci0000000000000000
+          PAYSTACK_WEBHOOK_SECRET: whsec_ci0000000000000000
+          RESEND_API_KEY: re_ci0000000000000000
+      - name: No secret in client bundles or prerendered pages
+        run: '! grep -rE "ci0000000000000000" .next/static .next/server/app'
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - name: Lighthouse eval
+        run: |
+          pnpm start --port 3100 &
+          npx wait-on http://localhost:3100 --timeout 60000
+          BASE_URL=http://localhost:3100 CHROME_PATH="$(node -e 'console.log(require("@playwright/test").chromium.executablePath())')" pnpm eval
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            playwright-report/
+            evals/results/
