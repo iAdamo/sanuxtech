@@ -2,7 +2,7 @@ import { handleContact } from "@/services/inquiries/handle";
 import { createRateLimiter } from "@/services/inquiries/rate-limit";
 import { createMailer } from "@/services/mail/mailer";
 import { serverEnv } from "@/services/config/env";
-import { getShippableProducts, getSite } from "@/services/content";
+import { getRuntimeShippableProducts as getShippableProducts, getRuntimeSite as getSite } from "@/services/content/runtime";
 import { logEvent } from "@/services/analytics/log";
 import { BodyError, clientKey, json, readJson } from "@/services/http/request";
 

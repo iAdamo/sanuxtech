@@ -56,7 +56,7 @@ amount and `amount` to be at least that. **Not verified against a live Paystack 
 Paystack can deliver the same event more than once. Each server instance claims a reference before
 it emails, so two deliveries racing on one instance send one email. A repeat that reaches a fresh
 instance sends a second "Paid" email with the same reference; treat it as a duplicate. A shared
-store (Vercel KV or similar) fixes this if it becomes a nuisance.
+store (Cloudflare KV or a Durable Object) fixes this if it becomes a nuisance.
 
 ## Safety stops in checkout
 
@@ -78,6 +78,6 @@ Unit tests cover every branch without Paystack: `services/payments/*.test.ts`.
 ## Going live checklist
 
 - [ ] Real package prices (`content/packages/`, Q-03) and rate (`content/site.yaml`, Q-04)
-- [ ] `PAYSTACK_SECRET_KEY` (`sk_live_`) and `PAYSTACK_WEBHOOK_SECRET` in Vercel Production only
+- [ ] `PAYSTACK_SECRET_KEY` (`sk_live_`) and `PAYSTACK_WEBHOOK_SECRET` as Worker secrets in Cloudflare (see `DEPLOY.md`)
 - [ ] Webhook URL set in the Paystack dashboard
 - [ ] One real low-value payment end to end, then refund it

@@ -5,6 +5,9 @@ export const alt = "An article from the Sanux Lab";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
+/** Only prerendered slugs exist; anything else 404s without running at request time. */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return isLabVisible() ? getLabPosts().map((p) => ({ slug: p.slug })) : [];
 }

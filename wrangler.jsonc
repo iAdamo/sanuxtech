@@ -1,0 +1,23 @@
+// Cloudflare Workers config for sanuxtech.com. Built by `pnpm cf:build`
+// (OpenNext), deployed by `pnpm cf:deploy` or Cloudflare Workers Builds.
+// Secrets (PAYSTACK_SECRET_KEY etc.) are set in the Cloudflare dashboard,
+// never here. See docs/DEPLOY.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sanuxtech",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Self-reference the OpenNext runtime uses for caching; must match "name".
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "sanuxtech"
+    }
+  ],
+  "observability": { "enabled": true }
+}

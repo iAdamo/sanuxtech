@@ -2,7 +2,7 @@ import { handlePaystackWebhook } from "@/services/payments/webhook";
 import { paidOrderEmail, reviewEmail } from "@/services/payments/notify";
 import { createMailer } from "@/services/mail/mailer";
 import { serverEnv } from "@/services/config/env";
-import { getFixedPackages, getSite } from "@/services/content";
+import { getRuntimeFixedPackages as getFixedPackages, getRuntimeSite as getSite } from "@/services/content/runtime";
 import { logEvent } from "@/services/analytics/log";
 import { BodyError, json, readText } from "@/services/http/request";
 
