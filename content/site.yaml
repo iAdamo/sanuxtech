@@ -1,0 +1,22 @@
+# Site-wide settings. Edit these, commit, and the site rebuilds.
+# Anything marked `placeholder: true` is not confirmed yet and makes
+# `pnpm launch:check` fail until it is. See docs/DECISIONS.md.
+name: Sanux
+legalName: Sanux Technologies Ltd
+url: https://sanuxtech.com
+location: Lagos, Nigeria
+
+# PLACEHOLDER: the inbox address is not confirmed yet.
+contactEmail: hello@sanuxtech.com
+contactEmailPlaceholder: true
+
+pricing:
+  # Naira charged per 1 US dollar shown on the site (Q-04).
+  # PLACEHOLDER rate. Set the real one before taking payments.
+  usdToNgn: 1500
+  rateUpdatedOn: 2026-12-14
+  placeholder: true
+
+lab:
+  # The Lab and its nav link stay hidden until this many posts are published (Q-06).
+  minPublishedPosts: 1

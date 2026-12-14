@@ -1,0 +1,11 @@
+.header {
+  padding-top: clamp(3rem, 2rem + 4vw, 6rem);
+  padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.lead {
+  max-width: 50ch;
+}

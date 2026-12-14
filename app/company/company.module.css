@@ -1,0 +1,96 @@
+.split {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 60rem) {
+  .split {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    column-gap: 4rem;
+  }
+}
+
+.body {
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.aside {
+  margin-top: 0.75rem;
+  color: var(--graphite);
+  max-width: 34ch;
+}
+
+.sectors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.sectors > li {
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.sectorName {
+  font-size: var(--step-1);
+}
+
+.sectorText {
+  color: var(--graphite);
+}
+
+.sectorProducts {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+}
+
+.sectorProducts li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.principles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.75rem;
+}
+
+@media (min-width: 40rem) {
+  .principles {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+  }
+}
+
+.principles h3 {
+  font-size: var(--step-1);
+  margin-bottom: 0.4rem;
+}
+
+.principles p {
+  color: var(--graphite);
+  max-width: 40ch;
+}
+
+.paths {
+  display: grid;
+  gap: 1rem;
+  font-size: var(--step-1);
+}
+
+.paths a {
+  font-weight: 600;
+}

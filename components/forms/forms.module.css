@@ -1,0 +1,129 @@
+.form {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 36rem;
+}
+
+.row {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.label {
+  font-size: 0.9375rem;
+  font-weight: 580;
+}
+
+.optional {
+  font-weight: 420;
+  color: var(--graphite);
+}
+
+.input {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-s);
+  line-height: 1.4;
+  transition: border-color 120ms var(--ease);
+}
+
+.input:hover {
+  border-color: var(--graphite);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--focus);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+.select {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--graphite) 50%),
+    linear-gradient(135deg, var(--graphite) 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.15rem) 55%,
+    calc(100% - 0.8rem) 55%;
+  background-size: 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+}
+
+.hint {
+  font-size: var(--step--1);
+  color: var(--graphite);
+}
+
+.error {
+  font-size: var(--step--1);
+  color: var(--danger);
+  font-weight: 540;
+}
+
+.formError,
+.formSuccess {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-s);
+  border: 1px solid currentColor;
+  font-weight: 520;
+}
+
+.formError {
+  color: var(--danger);
+}
+
+.formSuccess {
+  color: var(--success);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* The one-line capture form on product pages. */
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: flex-end;
+  max-width: 34rem;
+}
+
+.inline .field {
+  flex: 1 1 16rem;
+}
