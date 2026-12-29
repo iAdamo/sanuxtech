@@ -53,7 +53,7 @@ test.describe("products (AC-01 to AC-05)", () => {
     await page.goto("/products/workrant");
     await expect(page.getByRole("link", { name: /Try the beta/ })).toHaveAttribute("href", /workrant/);
     await page.goto("/products/rada");
-    await expect(page.getByRole("button", { name: "Join the waitlist" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Try the beta/ })).toHaveAttribute("href", "https://rada.sanuxtech.com");
     await page.goto("/products/spotryte");
     await expect(page.getByRole("button", { name: "Follow progress" })).toBeVisible();
   });
@@ -74,11 +74,11 @@ test.describe("products (AC-01 to AC-05)", () => {
 });
 
 test.describe("forms", () => {
-  test("waitlist sign-up shows a confirmation (mocked API)", async ({ page }) => {
+  test("follow-progress sign-up shows a confirmation (mocked API)", async ({ page }) => {
     await page.route("**/api/contact", (r) => r.fulfill({ json: { ok: true } }));
-    await page.goto("/products/rada");
+    await page.goto("/products/spotryte");
     await page.getByLabel("Email").fill("ada@example.com");
-    await page.getByRole("button", { name: "Join the waitlist" }).click();
+    await page.getByRole("button", { name: "Follow progress" }).click();
     await expect(page.getByRole("status").filter({ hasText: /./ })).toBeVisible();
   });
 
