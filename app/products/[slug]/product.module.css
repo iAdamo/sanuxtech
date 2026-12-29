@@ -4,11 +4,44 @@
 }
 
 .hero {
-  padding-top: clamp(2.5rem, 1.8rem + 3.5vw, 5rem);
+  padding-top: clamp(2rem, 1.5rem + 3vw, 4.5rem);
   padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  display: grid;
+  gap: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+  align-items: center;
+  --text-col: calc(100vw - 2 * var(--gutter));
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    --text-col: calc((min(100vw, var(--max) + 2 * var(--gutter)) - 2 * var(--gutter)) * 0.55);
+  }
+}
+
+.heroText {
   display: grid;
   gap: 1.25rem;
   justify-items: start;
+  min-width: 0;
+}
+
+.stage {
+  display: grid;
+  place-items: end center;
+  min-height: clamp(16rem, 11rem + 18vw, 27rem);
+  padding-top: 2rem;
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--on-brand) 14%, transparent) 0 1.5px, transparent 2px) 0 0 / 18px 18px,
+    var(--brand);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
+  --phone-w: clamp(8.5rem, 6.5rem + 6vw, 12.5rem);
+}
+
+.stage > * {
+  margin-bottom: calc(var(--phone-w) * -0.55);
 }
 
 .identity {
@@ -19,10 +52,10 @@
 
 /* Same rule as the home list: a long name shrinks to fit one line instead of breaking mid-word. */
 .name {
-  font-size: min(var(--step-hero), calc((100vw - 2 * var(--gutter)) / (var(--len, 10) * 0.7)));
-  font-weight: 680;
-  font-stretch: 114%;
-  letter-spacing: -0.045em;
+  font-size: min(var(--step-hero), calc(var(--text-col) / (var(--len, 10) * 0.66)));
+  font-weight: 800;
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
   line-height: 0.95;
   overflow-wrap: break-word;
 }

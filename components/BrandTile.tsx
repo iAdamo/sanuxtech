@@ -19,7 +19,7 @@ export function BrandTile({ product, size = 48 }: { product: Pick<Product, "name
         background: product.brand.color,
         color: product.brand.onColor,
         fontWeight: 720,
-        fontStretch: "118%",
+        fontFamily: "var(--font-display)",
         fontSize: Math.round(size * 0.44),
         lineHeight: 1,
         letterSpacing: "-0.03em",

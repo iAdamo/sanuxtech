@@ -28,7 +28,8 @@
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
-    "@fontsource-variable/mona-sans": "^5.3.1",
+    "@fontsource-variable/funnel-display": "5.3.1",
+    "@fontsource-variable/funnel-sans": "5.3.1",
     "@mdx-js/mdx": "^3.1.1",
     "gray-matter": "^4.0.3",
     "next": "16.5.1",

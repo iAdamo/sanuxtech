@@ -13,7 +13,7 @@ describe("ctaFor (AC-04: the CTA follows the status)", () => {
   });
 
   it("captures an email for coming-soon and building products", () => {
-    expect(ctaFor({ status: "coming-soon", domain: "rada.com.ng" })).toEqual({ kind: "capture", label: "Join the waitlist", intent: "waitlist" });
+    expect(ctaFor({ status: "coming-soon", domain: "rada.sanuxtech.com" })).toEqual({ kind: "capture", label: "Join the waitlist", intent: "waitlist" });
     expect(ctaFor({ status: "building" })).toEqual({ kind: "capture", label: "Follow progress", intent: "updates" });
   });
 

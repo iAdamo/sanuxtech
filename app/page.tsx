@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ProductFamily, toFamilyItem } from "@/components/ProductFamily";
 import { ExploringStrip } from "@/components/ExploringStrip";
+import { ProductStage } from "@/components/ProductStage";
 import { buttonClass } from "@/components/button";
-import { getConcepts, getFixedPackages, getLabPosts, getShippableProducts, isLabVisible } from "@/services/content";
+import { getConcepts, getFixedPackages, getLabPosts, getShippableProducts, getSite, isLabVisible } from "@/services/content";
+import { homeFacts } from "@/lib/facts";
 import { formatUsd } from "@/services/payments/pricing";
 import styles from "./page.module.css";
 
@@ -11,19 +13,22 @@ export default function HomePage() {
   const concepts = getConcepts();
   const packages = getFixedPackages();
   const labPosts = isLabVisible() ? getLabPosts().slice(0, 2) : [];
+  const facts = homeFacts(products, getSite().location);
+  // Products people can use come first on the stage; the first is the centre phone.
+  const stage = [...products].sort((a, b) => rank(a.status) - rank(b.status) || a.order - b.order);
   const from = packages.length ? Math.min(...packages.map((p) => p.priceUsd)) : null;
 
   return (
     <>
-      {/* AC-01: the thesis, then the family with live status badges. */}
+      {/* AC-01: the thesis and the products on their phones, then the family with live status badges. */}
       <section className={`container ${styles.hero}`} aria-labelledby="hero-title">
-        <h1 id="hero-title" className={styles.headline}>
-          Sanux makes products.
-        </h1>
-        <div className={styles.heroBody}>
-          <p className="lead">
-            We are a studio in Lagos with a growing family of products. Each one has its own name and its own home on the
-            web. When we&apos;re not building our own, we build yours.
+        <div className={styles.heroText}>
+          <h1 id="hero-title" className={styles.headline}>
+            Sanux makes products.
+          </h1>
+          <p className={`lead ${styles.heroLead}`}>
+            We are a studio in Lagos with a growing family of products. Each one has its own name and its own home on the web. When
+            we&apos;re not building our own, we build yours.
           </p>
           <div className={styles.heroActions}>
             <Link href="/products" className={buttonClass("primary")}>
@@ -34,6 +39,18 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
+        <ProductStage products={stage} />
+      </section>
+
+      <section className={styles.facts} aria-label="Sanux in numbers">
+        <dl className={`container ${styles.factList}`}>
+          {facts.map((f) => (
+            <div key={f.label}>
+              <dt className={styles.factLabel}>{f.label}</dt>
+              <dd className={styles.factValue}>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className="container section" aria-labelledby="family-title">
@@ -41,9 +58,7 @@ export default function HomePage() {
           <h2 id="family-title" className="section-title">
             The products
           </h2>
-          <p className={styles.sectionNote}>
-            The badge next to each product says where it stands today.
-          </p>
+          <p className={styles.sectionNote}>The badge next to each product says where it stands today.</p>
         </div>
         <ProductFamily items={products.map(toFamilyItem)} animate />
         <ExploringStrip concepts={concepts} />
@@ -56,8 +71,8 @@ export default function HomePage() {
               Have something to build?
             </h2>
             <p className={styles.buildLead}>
-              We build for clients the way we build our own products. Fixed-scope packages you can buy today, priced in US
-              dollars, or a brief for anything bigger.
+              We build for clients the way we build our own products. Fixed-scope packages you can buy today, priced in US dollars, or a
+              brief for anything bigger.
             </p>
           </div>
           <ul className={styles.packages} role="list">
@@ -105,4 +120,9 @@ export default function HomePage() {
       ) : null}
     </>
   );
+}
+
+/** Live and beta products lead the stage: they are the ones a visitor can open today. */
+function rank(status: string): number {
+  return status === "live" ? 0 : status === "beta" ? 1 : 2;
 }

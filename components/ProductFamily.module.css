@@ -2,7 +2,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--ink);
+  border-top: 2px solid var(--ink);
 }
 
 .row {
@@ -52,9 +52,9 @@
 .name {
   font-size: min(var(--step-family), calc((100vw - 2 * var(--gutter) - 4.5rem) / (var(--len, 10) * 0.7)));
   overflow-wrap: break-word;
-  font-weight: 640;
-  font-stretch: 116%;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
   line-height: 1;
 }
 
@@ -80,6 +80,11 @@
 
 .row:hover {
   background: linear-gradient(to right, color-mix(in srgb, var(--brand) 9%, transparent), transparent 70%);
+}
+
+/* Pressed: the whole row is the tap target, so the whole row answers. */
+.row:active {
+  background: linear-gradient(to right, color-mix(in srgb, var(--brand) 16%, transparent), transparent 80%);
 }
 
 .tagline {

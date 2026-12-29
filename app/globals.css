@@ -7,72 +7,91 @@
 :root {
   color-scheme: light;
 
-  /* Base palette, light */
-  --ink: #101114;
-  --paper: #f6f6f3;
-  --surface: #ffffff;
-  --graphite: #555a63;
-  --rule: #d9dad6;
-  --rule-strong: #b9bbb6;
+  /* Base palette, light. Adire indigo is the one Sanux colour (docs/DESIGN.md). */
+  --ink: #101218;
+  --paper: #ffffff;
+  --surface: #f5f6fa;
+  --wash: #e9ecf8;
+  --graphite: #535969;
+  --rule: #e2e4ec;
+  --rule-strong: #c3c7d3;
   /* Borders that identify a control (inputs, filter chips): 3:1 against paper and surface (WCAG 1.4.11). */
-  --control-border: #85888e;
-  --accent: #2448ff;
+  --control-border: #7f8494;
+  --accent: #1f2c7a;
+  --accent-strong: #151f5c;
   --accent-ink: #ffffff;
-  --focus: #2448ff;
+  --focus: #3346c4;
+  /* The brand band: indigo ground, white text. Same in both themes. */
+  --band: #1f2c7a;
+  --band-ink: #ffffff;
+  --band-soft: #d3d9fb;
 
   /* Status (text + glyph). Never the only cue: every badge also has a word and a shape. */
   --status-live: #11703a;
-  --status-beta: #8f5200;
+  --status-beta: #8a5000;
   --status-coming-soon: #5a3ccc;
   --status-building: #335276;
-  --status-concept: #5f636b;
+  --status-concept: #5c6170;
 
   --danger: #b3261e;
   --success: #11703a;
 
-  /* Type */
-  --font-sans: var(--font-mona), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --step--1: 0.8125rem; /* 13px  meta */
-  --step-0: 1.0625rem; /* 17px  body */
-  --step-1: 1.3125rem; /* 21px  lead */
-  --step-2: 1.625rem; /* 26px  h3 */
-  --step-3: 2.0625rem; /* 33px  h2 */
-  --step-4: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem); /* page titles */
-  --step-hero: clamp(3rem, 1.2rem + 7.4vw, 7.75rem);
-  --step-family: clamp(1.75rem, 1.05rem + 2.9vw, 3.5rem);
+  /* Type: Funnel Display for headings, Funnel Sans for everything else. */
+  --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-funnel-display), var(--font-sans);
+  /*
+   * A scale with a middle: every level between body and hero has its own size.
+   * meta 14, body 16 to 18, lead 20, card 24, subsection 30, section 38, page 48, hero 56 to 96.
+   */
+  --step--1: 0.875rem;
+  --step-0: clamp(1rem, 0.93rem + 0.3vw, 1.125rem);
+  --step-1: clamp(1.125rem, 1.02rem + 0.45vw, 1.25rem);
+  --step-2: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --step-3: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+  --step-4: clamp(1.875rem, 1.45rem + 1.6vw, 2.375rem);
+  --step-5: clamp(2.25rem, 1.65rem + 2.4vw, 3rem);
+  --step-hero: clamp(2.75rem, 1.6rem + 4.6vw, 6rem);
+  --step-family: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
 
   --measure: 66ch;
   --leading-body: 1.55;
   --leading-tight: 1.04;
 
   /* Space and layout */
-  --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 2.5rem);
+  --gutter: clamp(1rem, 0.6rem + 2.6vw, 2.5rem);
   --max: 76rem;
-  --section: clamp(4rem, 2.5rem + 6vw, 8.5rem);
-  --radius-s: 4px;
-  --radius-m: 10px;
+  --section: clamp(3.5rem, 2.2rem + 5.5vw, 7.5rem);
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #ecece7;
-  --paper: #101114;
-  --surface: #17181c;
-  --graphite: #a2a6ae;
-  --rule: #2a2c31;
-  --rule-strong: #43464d;
-  --control-border: #6b6f78;
-  --accent: #8ea2ff;
-  --accent-ink: #0b0d1a;
-  --focus: #8ea2ff;
+  /* The same idea at night: indigo-black ground, not grey. */
+  --ink: #eceef5;
+  --paper: #0c0f22;
+  --surface: #151933;
+  --wash: #1b2150;
+  --graphite: #a5abbf;
+  --rule: #262b48;
+  --rule-strong: #3b4166;
+  --control-border: #6f7694;
+  --accent: #a3b2ff;
+  --accent-strong: #c3ccff;
+  --accent-ink: #0c0f22;
+  --focus: #a3b2ff;
+  --band: #1c2878;
+  --band-ink: #ffffff;
+  --band-soft: #ccd3fb;
 
   --status-live: #5fd08f;
   --status-beta: #f0b45c;
   --status-coming-soon: #b6a4ff;
   --status-building: #9cb8dc;
-  --status-concept: #a2a6ae;
+  --status-concept: #a5abbf;
 
   --danger: #ff8a80;
   --success: #5fd08f;
@@ -112,8 +131,9 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-weight: 620;
-  line-height: 1.12;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
@@ -205,10 +225,9 @@ textarea {
 /* ---------- type helpers ---------- */
 
 .page-title {
-  font-size: var(--step-4);
-  font-stretch: 112%;
-  font-weight: 650;
-  letter-spacing: -0.03em;
+  font-size: var(--step-5);
+  font-weight: 800;
+  letter-spacing: -0.025em;
   line-height: var(--leading-tight);
   max-width: 18ch;
 }
@@ -221,9 +240,8 @@ textarea {
 }
 
 .section-title {
-  font-size: var(--step-3);
-  font-stretch: 108%;
-  letter-spacing: -0.025em;
+  font-size: var(--step-4);
+  letter-spacing: -0.02em;
 }
 
 .meta {
@@ -242,7 +260,7 @@ textarea {
 }
 
 .prose h2 {
-  font-size: var(--step-2);
+  font-size: var(--step-3);
   margin-top: 2.2em;
   letter-spacing: -0.02em;
 }
@@ -252,7 +270,7 @@ textarea {
 }
 
 .prose h3 {
-  font-size: var(--step-1);
+  font-size: var(--step-2);
   margin-top: 1.8em;
 }
 

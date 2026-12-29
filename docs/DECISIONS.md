@@ -51,9 +51,8 @@ code and tests. These were left on purpose:
   Cloudflare Turnstile on the forms is the next step if spam shows up.
 - **No alert on rejected webhook signatures.** They are logged only.
 - **MDX runs code.** Expressions in `.mdx` files execute at build time. Review content PRs like code.
-- **Wide headings and font loading.** The fallback font is narrower than Mona Sans at wide stretch,
-  so headings can shift a little on first load. Not measured (no browser here).
-- **Mobile nav.** The nav scrolls sideways on small screens with no fade to hint at more links.
+- **Font loading.** Headings swap from Arial to Funnel Display on first load. `adjustFontFallback`
+  sizes Arial to match, so the shift should be small. Not measured in a browser yet.
 - **`:has()` fallback.** Older browsers keep focus rings but lose the filled style on the selected filter chip.
 - **Privacy notice.** Forms collect name and email and the site may load Plausible. Adam to decide
   on a privacy page before launch.

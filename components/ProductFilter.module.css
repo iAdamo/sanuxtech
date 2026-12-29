@@ -30,8 +30,8 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 2.5rem;
-  padding: 0 0.9rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
   border: 1px solid var(--control-border);
   border-radius: 999px;
   font-size: 0.9375rem;
@@ -45,6 +45,10 @@
   border-color: var(--ink);
 }
 
+.chip:active {
+  background: var(--wash);
+}
+
 .radio {
   position: absolute;
   opacity: 0;
@@ -54,9 +58,9 @@
 }
 
 .chip:has(.radio:checked) {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .chip:has(.radio:focus-visible) {

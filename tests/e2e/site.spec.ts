@@ -146,6 +146,31 @@ test.describe("site chrome", () => {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   });
 
+  test("phones get a Menu button that opens every section and closes after a tap", async ({ page }, info) => {
+    test.skip(info.project.name !== "mobile", "the Menu button only shows below 52rem");
+    await page.goto("/");
+    const menu = page.locator("summary", { hasText: "Menu" });
+    await expect(menu).toBeVisible();
+    const box = await menu.boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+    await menu.click();
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(nav.getByRole("link", { name: "Products" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(nav.getByRole("link", { name: "Products" })).toBeHidden();
+    await menu.click();
+    await nav.getByRole("link", { name: "Company" }).click();
+    await expect(page).toHaveURL(/\/company$/);
+    await expect(page.locator("details[open]")).toHaveCount(0);
+  });
+
+  test("the logo is one image named Sanux and needs no web font", async ({ page }) => {
+    await page.goto("/");
+    const logo = page.getByRole("link", { name: "Sanux, home" });
+    await expect(logo.locator("svg path")).toHaveCount(4);
+    await expect(logo.locator("svg text")).toHaveCount(0);
+  });
+
   test("unknown pages get a 404 with a way home", async ({ page }) => {
     expect((await page.goto("/nope"))?.status()).toBe(404);
     await expect(page.getByRole("link", { name: /home|products/i }).first()).toBeVisible();
