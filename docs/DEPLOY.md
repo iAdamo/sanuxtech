@@ -48,6 +48,16 @@ webhook and the forms.
 
 Node 22 is pinned in `.node-version` for the build (the content scripts need it).
 
+## If a build fails at the upload step
+
+`✘ [ERROR] The name in your wrangler.jsonc file (sanuxtech) must match the name of your Worker.`
+means the name is right but the Git connection points at an older copy of the Worker
+(wrangler compares the Worker's internal tag, not just its name). It happens after the
+Worker is deleted and made again, or when Previews are turned on after the repo was
+connected. Fix: Worker > **Settings > Build > Git repository > Disconnect**, then
+**Connect** `iAdamo/sanuxtech` again and re-enter the three commands from step 2.
+Seen and fixed on 30 December 2026.
+
 ## Limits worth knowing
 
 - Rate limits on the forms are per Worker isolate, so they reset more often
