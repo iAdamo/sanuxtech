@@ -19,5 +19,20 @@
       "service": "sanuxtech"
     }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Cloudflare Previews (branch and PR builds) don't inherit production bindings.
+  // OpenNext's cache needs the self-reference in Previews too; this points it at
+  // the production Worker, as the dashboard suggests. See docs/DEPLOY.md.
+  "previews": {
+    "unsafe": {
+      "bindings": [
+        {
+          "name": "WORKER_SELF_REFERENCE",
+          "type": "service",
+          "service": "sanuxtech",
+          "environment": "production"
+        }
+      ]
+    }
+  }
 }

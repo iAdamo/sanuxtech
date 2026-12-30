@@ -27,7 +27,7 @@ webhook and the forms.
 2. **Build settings:**
    - Build command: `pnpm cf:build`
    - Deploy command: `pnpm exec opennextjs-cloudflare deploy`
-   - Non-production branch deploy command: `pnpm exec opennextjs-cloudflare upload`
+   - Non-production branch deploy command: `pnpm cf:preview-upload` (see below)
    - Root directory: leave empty
 3. **Settings > Variables and Secrets** (runtime). Add as **Secret**:
    `PAYSTACK_SECRET_KEY`, `PAYSTACK_WEBHOOK_SECRET`, `RESEND_API_KEY`.
@@ -54,9 +54,15 @@ Node 22 is pinned in `.node-version` for the build (the content scripts need it)
 means the name is right but the Git connection points at an older copy of the Worker
 (wrangler compares the Worker's internal tag, not just its name). It happens after the
 Worker is deleted and made again, or when Previews are turned on after the repo was
-connected. Fix: Worker > **Settings > Build > Git repository > Disconnect**, then
-**Connect** `iAdamo/sanuxtech` again and re-enter the three commands from step 2.
-Seen and fixed on 30 December 2026.
+connected.
+
+On 30 December 2026 reconnecting Git did not clear it. With Cloudflare Previews turned
+on, branch and PR builds belong to a Preview, and `opennextjs-cloudflare upload`
+(`wrangler versions upload`) checks the build's tag against the production Worker, so
+it can never match. `pnpm cf:preview-upload` fills the static-assets cache and runs
+`wrangler preview` instead, which is the command Previews expect and skips that check.
+The `previews` block in `wrangler.jsonc` gives Previews the `WORKER_SELF_REFERENCE`
+binding that OpenNext's cache uses.
 
 ## Limits worth knowing
 
