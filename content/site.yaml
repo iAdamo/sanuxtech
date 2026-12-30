@@ -6,9 +6,8 @@ legalName: Sanux Technologies Ltd
 url: https://sanuxtech.com
 location: Lagos, Nigeria
 
-# PLACEHOLDER: the inbox address is not confirmed yet.
-contactEmail: hello@sanuxtech.com
-contactEmailPlaceholder: true
+contactEmail: support@sanuxtech.com
+contactEmailPlaceholder: false
 
 pricing:
   # Naira charged per 1 US dollar shown on the site (Q-04).
