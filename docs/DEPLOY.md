@@ -27,7 +27,7 @@ webhook and the forms.
 2. **Build settings:**
    - Build command: `pnpm cf:build`
    - Deploy command: `pnpm exec opennextjs-cloudflare deploy`
-   - Non-production branch deploy command: `pnpm exec opennextjs-cloudflare upload`
+   - Non-production branch deploy command: `pnpm cf:preview-upload` (see below)
    - Root directory: leave empty
 3. **Settings > Variables and Secrets** (runtime). Add as **Secret**:
    `PAYSTACK_SECRET_KEY`, `PAYSTACK_WEBHOOK_SECRET`, `RESEND_API_KEY`.
@@ -47,6 +47,22 @@ webhook and the forms.
 9. Run `pnpm launch:check` before pointing the domain. It lists every placeholder left.
 
 Node 22 is pinned in `.node-version` for the build (the content scripts need it).
+
+## If a build fails at the upload step
+
+`✘ [ERROR] The name in your wrangler.jsonc file (sanuxtech) must match the name of your Worker.`
+means the name is right but the Git connection points at an older copy of the Worker
+(wrangler compares the Worker's internal tag, not just its name). It happens after the
+Worker is deleted and made again, or when Previews are turned on after the repo was
+connected.
+
+On 30 December 2026 reconnecting Git did not clear it. With Cloudflare Previews turned
+on, branch and PR builds belong to a Preview, and `opennextjs-cloudflare upload`
+(`wrangler versions upload`) checks the build's tag against the production Worker, so
+it can never match. `pnpm cf:preview-upload` fills the static-assets cache and runs
+`wrangler preview` instead, which is the command Previews expect and skips that check.
+The `previews` block in `wrangler.jsonc` gives Previews the `WORKER_SELF_REFERENCE`
+binding that OpenNext's cache uses.
 
 ## Limits worth knowing
 

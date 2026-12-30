@@ -128,12 +128,13 @@ describe("the real content in /content", () => {
     expect(() => loadLabPosts({ includeDrafts: true })).not.toThrow();
   });
 
-  it("has the four PRD products with the PRD statuses, plus ResultLens as a concept", () => {
+  // Rada moved from coming soon to beta on 29 December 2026 (Adam), at rada.sanuxtech.com.
+  it("has the four PRD products with their current statuses, plus ResultLens as a concept", () => {
     const status = Object.fromEntries(loadProducts().map((p) => [p.slug, p.status]));
     expect(status).toEqual({
       companiescenter: "live",
       workrant: "beta",
-      rada: "coming-soon",
+      rada: "beta",
       spotryte: "building",
       resultlens: "concept",
     });

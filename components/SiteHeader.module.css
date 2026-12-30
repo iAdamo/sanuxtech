@@ -78,24 +78,128 @@
   order: 3;
 }
 
-/* Narrow screens: the links drop to their own row and scroll sideways. No JS menu. */
+.menu {
+  display: none;
+  order: 4;
+}
+
+/* Narrow screens: a Menu button opens the links as a full-width list of 48px rows. */
 @media (max-width: 52rem) {
-  .inner {
-    gap: 0 1rem;
-    padding-top: 0.25rem;
-  }
-
   .nav {
-    order: 4;
-    flex-basis: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: calc(var(--gutter) - 0.75rem);
-    mask-image: linear-gradient(to right, #000 85%, transparent);
-  }
-
-  .nav::-webkit-scrollbar {
     display: none;
   }
+
+  .menu {
+    display: block;
+  }
+
+  .header :global(.theme-toggle) {
+    order: 3;
+  }
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menuButton::-webkit-details-marker {
+  display: none;
+}
+
+.menuButton:active {
+  background: var(--wash);
+}
+
+.menu[open] .menuButton {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* Two bars that cross into an x when open, a nod to the logo. */
+.menuIcon {
+  position: relative;
+  width: 14px;
+  height: 10px;
+}
+
+.menuIcon::before,
+.menuIcon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: currentColor;
+  transition: transform 160ms var(--ease), top 160ms var(--ease);
+}
+
+.menuIcon::before {
+  top: 1px;
+}
+
+.menuIcon::after {
+  top: 7px;
+}
+
+.menu[open] .menuIcon::before {
+  top: 4px;
+  transform: rotate(45deg);
+}
+
+.menu[open] .menuIcon::after {
+  top: 4px;
+  transform: rotate(-45deg);
+}
+
+.menuPanel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 1.5rem 2rem -1.5rem rgb(4 6 20 / 0.35);
+  padding: 0.5rem var(--gutter) 1rem;
+}
+
+.stacked {
+  flex-direction: column;
+  gap: 0;
+}
+
+.stacked .link {
+  display: flex;
+  min-height: 3rem;
+  padding: 0;
+  font-size: 1.125rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+}
+
+.stacked .link:active {
+  background: var(--wash);
+}
+
+.stacked .link[aria-current="page"] {
+  box-shadow: inset 3px 0 0 var(--accent);
+  padding-left: 0.75rem;
+}
+
+.link:active {
+  color: var(--ink);
+  background: var(--wash);
 }

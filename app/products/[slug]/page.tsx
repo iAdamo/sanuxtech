@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrandTile } from "@/components/BrandTile";
+import { DeviceFrame } from "@/components/DeviceFrame";
 import { StatusBadge } from "@/components/StatusBadge";
 import { OutboundLink } from "@/components/OutboundLink";
 import { CaptureForm } from "@/components/CaptureForm";
@@ -59,40 +60,46 @@ export default async function ProductPage({ params }: Props) {
       <JsonLd data={productJsonLd(product, pageUrl, getSite())} />
 
       <header className={`container ${styles.hero}`}>
-        <div className={styles.identity}>
-          <BrandTile product={product} size={72} />
-          <StatusBadge status={product.status} note={product.statusNote} size="m" />
-        </div>
-        <h1 className={styles.name} style={{ ["--len" as string]: product.name.length }}>
-          {product.name}
-        </h1>
-        <p className={`lead ${styles.tagline}`}>{product.tagline}</p>
+        <div className={styles.heroText}>
+          <div className={styles.identity}>
+            <BrandTile product={product} size={72} />
+            <StatusBadge status={product.status} note={product.statusNote} size="m" />
+          </div>
+          <h1 className={styles.name} style={{ ["--len" as string]: product.name.length }}>
+            {product.name}
+          </h1>
+          <p className={`lead ${styles.tagline}`}>{product.tagline}</p>
 
-        <div className={styles.cta} id="get">
-          {cta?.kind === "external" ? (
-            <>
-              <OutboundLink href={cta.href} product={product.slug} className={buttonClass("brand")}>
+          <div className={styles.cta} id="get">
+            {cta?.kind === "external" ? (
+              <>
+                <OutboundLink href={cta.href} product={product.slug} className={buttonClass("brand")}>
+                  {cta.label}
+                </OutboundLink>
+                {product.domain ? <span className="meta">Opens {product.domain}</span> : null}
+              </>
+            ) : cta?.kind === "internal" ? (
+              <Link href={cta.href} className={buttonClass("brand")}>
                 {cta.label}
-              </OutboundLink>
-              {product.domain ? <span className="meta">Opens {product.domain}</span> : null}
-            </>
-          ) : cta?.kind === "internal" ? (
-            <Link href={cta.href} className={buttonClass("brand")}>
-              {cta.label}
-            </Link>
-          ) : cta?.kind === "capture" ? (
-            <CaptureForm product={product.slug} productName={product.name} intent={cta.intent} label={cta.label} />
+              </Link>
+            ) : cta?.kind === "capture" ? (
+              <CaptureForm product={product.slug} productName={product.name} intent={cta.intent} label={cta.label} />
+            ) : null}
+          </div>
+
+          {product.draftCopy || product.brand.placeholder ? (
+            <DraftNote>
+              {[product.draftCopy ? "page copy not signed off" : null, product.brand.placeholder ? "brand colour is a placeholder" : null]
+                .filter(Boolean)
+                .join(", ")}
+              .
+            </DraftNote>
           ) : null}
         </div>
-
-        {product.draftCopy || product.brand.placeholder ? (
-          <DraftNote>
-            {[product.draftCopy ? "page copy not signed off" : null, product.brand.placeholder ? "brand colour is a placeholder" : null]
-              .filter(Boolean)
-              .join(", ")}
-            .
-          </DraftNote>
-        ) : null}
+        {/* The product brings the colour: its phone on a field of its own brand colour. */}
+        <div className={styles.stage}>
+          <DeviceFrame product={product} priority />
+        </div>
       </header>
 
       <div className={`container ${styles.body}`}>

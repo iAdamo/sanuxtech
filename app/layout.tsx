@@ -15,15 +15,23 @@ import { organizationJsonLd } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
 import { joinNames } from "@/lib/list";
 
-// Mona Sans, variable weight (200-900) and width (75-125%). One family for
-// everything; the width axis carries the display type (see docs/DESIGN.md).
-const mona = localFont({
-  src: "../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2",
-  weight: "200 900",
+// Funnel Display for headings, Funnel Sans for text, both variable weight and
+// self-hosted (no request to Google at runtime). See docs/DESIGN.md.
+const funnelDisplay = localFont({
+  src: "../node_modules/@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2",
+  weight: "300 800",
   style: "normal",
   display: "swap",
-  variable: "--font-mona",
-  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
+  variable: "--font-funnel-display",
+  adjustFontFallback: "Arial",
+});
+
+const funnelSans = localFont({
+  src: "../node_modules/@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2",
+  weight: "300 800",
+  style: "normal",
+  display: "swap",
+  variable: "--font-funnel-sans",
   adjustFontFallback: "Arial",
 });
 
@@ -44,8 +52,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f6f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#101114" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0f22" },
   ],
 };
 
@@ -55,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const products = getShippableProducts();
   const labVisible = isLabVisible();
   return (
-    <html lang="en" className={mona.variable} data-theme="light" suppressHydrationWarning>
+    <html lang="en" className={`${funnelDisplay.variable} ${funnelSans.variable}`} data-theme="light" suppressHydrationWarning>
       <head>
         {/* Runs before first paint so dark-mode visitors never see a light flash. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

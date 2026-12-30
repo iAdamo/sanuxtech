@@ -5,9 +5,9 @@
   gap: 0.5rem;
   min-height: 2.875rem;
   padding: 0 1.25rem;
-  border-radius: var(--radius-s);
+  border-radius: 999px;
   border: 1px solid transparent;
-  font-size: 0.9875rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
@@ -15,8 +15,15 @@
   transition:
     background-color 140ms var(--ease),
     border-color 140ms var(--ease),
-    color 140ms var(--ease);
+    color 140ms var(--ease),
+    transform 90ms var(--ease);
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Pressed: a tap on a phone needs to show it landed (no hover there). */
+.button:active:not([disabled], [aria-disabled="true"]) {
+  transform: translateY(1px) scale(0.985);
 }
 
 .button:hover {
@@ -34,8 +41,9 @@
   color: var(--accent-ink);
 }
 
-.primary:hover {
-  background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+.primary:hover,
+.primary:active {
+  background: var(--accent-strong);
 }
 
 .secondary {
@@ -48,6 +56,10 @@
   border-color: var(--ink);
 }
 
+.secondary:active {
+  background: var(--wash);
+}
+
 .quiet {
   background: transparent;
   color: var(--ink);
@@ -58,8 +70,14 @@
   text-underline-offset: 0.2em;
 }
 
-.quiet:hover {
+.quiet:hover,
+.quiet:active {
   text-decoration-thickness: 2px;
+}
+
+.quiet:active {
+  transform: none;
+  color: var(--accent);
 }
 
 /* A product's own CTA: its brand colour, against Sanux's neutral frame. */
@@ -72,4 +90,8 @@
 
 .brand:hover {
   filter: brightness(1.08);
+}
+
+.brand:active {
+  filter: brightness(0.94);
 }

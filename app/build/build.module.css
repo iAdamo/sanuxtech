@@ -34,7 +34,7 @@
   grid-row: span 2;
   font-size: var(--step-2);
   font-weight: 640;
-  font-stretch: 116%;
+  font-family: var(--font-display);
   color: var(--accent);
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -110,7 +110,7 @@
 .price {
   font-size: var(--step-2);
   font-weight: 660;
-  font-stretch: 112%;
+  font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
 }
 

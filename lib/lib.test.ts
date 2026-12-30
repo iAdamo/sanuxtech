@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { loadProducts, loadSite, loadLabPosts } from "../services/content/load.ts";
 import { formatDate } from "./dates.ts";
 import { joinNames } from "./list.ts";
+import { phoneShot } from "./media.ts";
+import { countWord, homeFacts } from "./facts.ts";
 import { articleJsonLd, organizationJsonLd, productJsonLd, serializeJsonLd } from "./structured-data.ts";
 
 describe("joinNames", () => {
@@ -46,5 +48,49 @@ describe("structured data (NFR-08)", () => {
 
   it("escapes < so content can't close the script tag", () => {
     expect(serializeJsonLd({ a: "</script><script>alert(1)</script>" })).not.toContain("</script>");
+  });
+});
+
+describe("phoneShot", () => {
+  const land = { src: "/a.webp", alt: "a", width: 1600, height: 1000 };
+  const port = { src: "/b.webp", alt: "b", width: 1170, height: 2532 };
+  it("picks the first portrait image", () => {
+    expect(phoneShot([land, port])).toBe(port);
+  });
+  it("returns nothing when there is no portrait image", () => {
+    expect(phoneShot([land])).toBeUndefined();
+    expect(phoneShot([])).toBeUndefined();
+  });
+});
+
+describe("homeFacts", () => {
+  it("counts only what content says, by status", () => {
+    const facts = homeFacts(
+      [{ status: "live" }, { status: "beta" }, { status: "coming-soon" }, { status: "building" }],
+      "Lagos, Nigeria",
+    );
+    expect(facts).toEqual([
+      { value: "Four", label: "products in the family" },
+      { value: "Two", label: "you can use today" },
+      { value: "Two", label: "on the way" },
+      { value: "Lagos", label: "where we build" },
+    ]);
+  });
+
+  it("drops a figure that would be zero instead of saying none", () => {
+    const facts = homeFacts([{ status: "building" }], "Lagos, Nigeria");
+    expect(facts.map((f) => f.label)).toEqual(["product in the family", "on the way", "where we build"]);
+  });
+
+  it("matches the real content", () => {
+    const shippable = loadProducts().filter((p) => p.status !== "concept");
+    const [family] = homeFacts(shippable, loadSite().location);
+    expect(family!.value).toBe(countWord(shippable.length));
+  });
+
+  it("writes small counts as words", () => {
+    expect(countWord(0)).toBe("No");
+    expect(countWord(4)).toBe("Four");
+    expect(countWord(12)).toBe("12");
   });
 });

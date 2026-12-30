@@ -19,6 +19,11 @@ const PAIRS: [string, string, number][] = [
   ["accent", "paper", AA_TEXT], // links and active nav
   ["accent", "surface", AA_TEXT],
   ["accent-ink", "accent", AA_TEXT], // primary button
+  ["accent-ink", "accent-strong", AA_TEXT], // primary button, hover and pressed
+  ["ink", "wash", AA_TEXT], // selected chips, highlighted panels
+  ["accent", "wash", AA_TEXT],
+  ["band-ink", "band", AA_TEXT], // indigo brand band (home stage, product hero)
+  ["band-soft", "band", AA_TEXT],
   ["danger", "paper", AA_TEXT],
   ["danger", "surface", AA_TEXT],
   ["success", "paper", AA_TEXT],

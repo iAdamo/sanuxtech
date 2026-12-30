@@ -14,7 +14,7 @@
 
 .title {
   font-size: var(--step-3);
-  font-stretch: 106%;
+  font-family: var(--font-display);
   letter-spacing: -0.025em;
   max-width: 28ch;
 }
@@ -44,8 +44,8 @@
 }
 
 .articleTitle {
-  font-size: var(--step-4);
-  font-stretch: 110%;
+  font-size: var(--step-5);
+  font-family: var(--font-display);
   font-weight: 650;
   letter-spacing: -0.03em;
   line-height: 1.05;

@@ -8,6 +8,7 @@
  */
 import { loadLabPosts, loadPackages, loadProducts, loadSectors, loadSite, ContentError } from "../services/content/load.ts";
 import { contrastRatio, AA_TEXT } from "../services/design/contrast.ts";
+import { phoneShot } from "../lib/media.ts";
 
 const launch = process.argv.includes("--launch");
 const problems: string[] = [];
@@ -36,6 +37,9 @@ try {
     if (p.brand.placeholder) gate(`content/products/${p.slug}.mdx: brand colour is a placeholder`);
     if (p.draftCopy) gate(`content/products/${p.slug}.mdx: copy not signed off (draftCopy: true)`);
     if (p.status === "live" && p.media.length === 0) gate(`content/products/${p.slug}.mdx: live product has no screenshots (PRD: real UI for live products)`);
+    if ((p.status === "live" || p.status === "beta") && !phoneShot(p.media)) {
+      gate(`content/products/${p.slug}.mdx: no portrait phone screenshot in media, so its phone shows a drawn screen`);
+    }
   }
   for (const pkg of packages) {
     if (pkg.placeholder) gate(`content/packages/${pkg.slug}.md: package or price is a placeholder (Q-03)`);
