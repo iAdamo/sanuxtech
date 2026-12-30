@@ -12,10 +12,9 @@ contactEmailPlaceholder: true
 
 pricing:
   # Naira charged per 1 US dollar shown on the site (Q-04).
-  # PLACEHOLDER rate. Set the real one before taking payments.
-  usdToNgn: 1500
-  rateUpdatedOn: 2026-12-14
-  placeholder: true
+  usdToNgn: 1400
+  rateUpdatedOn: 2026-12-30
+  placeholder: false
 
 lab:
   # The Lab and its nav link stay hidden until this many posts are published (Q-06).

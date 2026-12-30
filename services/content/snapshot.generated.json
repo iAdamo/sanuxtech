@@ -7,9 +7,9 @@
     "contactEmail": "hello@sanuxtech.com",
     "contactEmailPlaceholder": true,
     "pricing": {
-      "usdToNgn": 1500,
-      "rateUpdatedOn": "2026-12-14",
-      "placeholder": true
+      "usdToNgn": 1400,
+      "rateUpdatedOn": "2026-12-30",
+      "placeholder": false
     },
     "lab": {
       "minPublishedPosts": 1
@@ -112,7 +112,7 @@
         "Search basics, social sharing images and analytics"
       ],
       "order": 10,
-      "placeholder": true,
+      "placeholder": false,
       "body": ""
     },
     {
@@ -129,7 +129,7 @@
         "Handover notes and a walkthrough"
       ],
       "order": 20,
-      "placeholder": true,
+      "placeholder": false,
       "body": ""
     },
     {
@@ -146,7 +146,7 @@
         "Clean rows in your spreadsheet, with a review queue for anything that fails a check"
       ],
       "order": 30,
-      "placeholder": true,
+      "placeholder": false,
       "body": ""
     },
     {

@@ -11,6 +11,5 @@ deliverables:
   - Deployed to production with monitoring
   - Handover notes and a walkthrough
 order: 20
-# PLACEHOLDER: package, price and timeline wait on Q-03.
-placeholder: true
+placeholder: false
 ---

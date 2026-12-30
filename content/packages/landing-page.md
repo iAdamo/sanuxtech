@@ -11,6 +11,5 @@ deliverables:
   - Contact or waitlist form wired to your inbox
   - Search basics, social sharing images and analytics
 order: 10
-# PLACEHOLDER: package, price and timeline wait on Q-03.
-placeholder: true
+placeholder: false
 ---
