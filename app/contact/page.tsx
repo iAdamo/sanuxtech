@@ -52,7 +52,7 @@ export default function ContactPage() {
             </div>
           ) : null}
           <p className="meta">
-            {site.legalName}, {site.location}
+            {site.legalName}
           </p>
         </aside>
       </div>

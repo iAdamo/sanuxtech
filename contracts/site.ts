@@ -5,7 +5,15 @@ export const SiteSettings = z.object({
   name: z.string().min(1),
   legalName: z.string().min(1),
   url: z.string().url(),
-  location: z.string().min(1),
+  /** The founder, linked from the Organization schema so search engines can tie the profiles to Sanux. */
+  founder: z
+    .object({
+      name: z.string().min(1),
+      sameAs: z.array(z.string().url()).default([]),
+    })
+    .optional(),
+  /** The company's own social profiles (not the founder's). Empty until Sanux has them. */
+  sameAs: z.array(z.string().url()).default([]),
   contactEmail: z.string().email(),
   contactEmailPlaceholder: z.boolean().default(false),
   pricing: z.object({

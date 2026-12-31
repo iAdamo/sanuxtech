@@ -3,7 +3,7 @@ import { ProductFamily, toFamilyItem } from "@/components/ProductFamily";
 import { ExploringStrip } from "@/components/ExploringStrip";
 import { ProductStage } from "@/components/ProductStage";
 import { buttonClass } from "@/components/button";
-import { getConcepts, getFixedPackages, getLabPosts, getShippableProducts, getSite, isLabVisible } from "@/services/content";
+import { getConcepts, getFixedPackages, getLabPosts, getShippableProducts, isLabVisible } from "@/services/content";
 import { homeFacts } from "@/lib/facts";
 import { formatUsd } from "@/services/payments/pricing";
 import styles from "./page.module.css";
@@ -13,7 +13,7 @@ export default function HomePage() {
   const concepts = getConcepts();
   const packages = getFixedPackages();
   const labPosts = isLabVisible() ? getLabPosts().slice(0, 2) : [];
-  const facts = homeFacts(products, getSite().location);
+  const facts = homeFacts(products);
   // Products people can use come first on the stage; the first is the centre phone.
   const stage = [...products].sort((a, b) => rank(a.status) - rank(b.status) || a.order - b.order);
   const from = packages.length ? Math.min(...packages.map((p) => p.priceUsd)) : null;
@@ -27,7 +27,7 @@ export default function HomePage() {
             Sanux makes products.
           </h1>
           <p className={`lead ${styles.heroLead}`}>
-            We are a studio in Lagos with a growing family of products. Each one has its own name and its own home on the web. When
+            We are a studio with a growing family of products. Each one has its own name and its own home on the web. When
             we&apos;re not building our own, we build yours.
           </p>
           <div className={styles.heroActions}>

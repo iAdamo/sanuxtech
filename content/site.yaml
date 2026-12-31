@@ -4,7 +4,15 @@
 name: Sanux
 legalName: Sanux Technologies Ltd
 url: https://sanuxtech.com
-location: Lagos, Nigeria
+
+# Linked from the Organization schema (sameAs). Company profiles go in
+# sameAs; the founder's personal profiles go under founder.
+sameAs: []
+founder:
+  name: Adam Babatunde Sanusi
+  sameAs:
+    - https://www.linkedin.com/in/adamsanusi
+    - https://github.com/iAdamo
 
 contactEmail: support@sanuxtech.com
 contactEmailPlaceholder: false

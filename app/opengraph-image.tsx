@@ -7,7 +7,7 @@ export const contentType = "image/png";
 export default function Image() {
   return ogImage({
     title: "Sanux makes products.",
-    subtitle: "A studio in Lagos with a growing family of products, each with its own name and home on the web.",
+    subtitle: "A studio with a growing family of products, each with its own name and home on the web.",
     footer: "Sanux Technologies Ltd",
   });
 }

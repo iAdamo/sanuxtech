@@ -33,6 +33,14 @@ describe("structured data (NFR-08)", () => {
     expect(org.owns.every((b) => b.url.startsWith("https://"))).toBe(true);
   });
 
+  it("names no place and links the founder's profiles", () => {
+    const org = organizationJsonLd(site, products);
+    expect(org).not.toHaveProperty("address");
+    expect(org.founder).toMatchObject({ "@type": "Person", name: "Adam Babatunde Sanusi" });
+    expect(org.founder!.sameAs).toEqual(["https://www.linkedin.com/in/adamsanusi", "https://github.com/iAdamo"]);
+    expect(org.sameAs).toBeUndefined();
+  });
+
   it("describes a product without inventing a price", () => {
     const cc = products.find((p) => p.slug === "companiescenter")!;
     const ld = productJsonLd(cc, `${site.url}/products/companiescenter`, site);
@@ -67,24 +75,22 @@ describe("homeFacts", () => {
   it("counts only what content says, by status", () => {
     const facts = homeFacts(
       [{ status: "live" }, { status: "beta" }, { status: "coming-soon" }, { status: "building" }],
-      "Lagos, Nigeria",
     );
     expect(facts).toEqual([
       { value: "Four", label: "products in the family" },
       { value: "Two", label: "you can use today" },
       { value: "Two", label: "on the way" },
-      { value: "Lagos", label: "where we build" },
     ]);
   });
 
   it("drops a figure that would be zero instead of saying none", () => {
-    const facts = homeFacts([{ status: "building" }], "Lagos, Nigeria");
-    expect(facts.map((f) => f.label)).toEqual(["product in the family", "on the way", "where we build"]);
+    const facts = homeFacts([{ status: "building" }]);
+    expect(facts.map((f) => f.label)).toEqual(["product in the family", "on the way"]);
   });
 
   it("matches the real content", () => {
     const shippable = loadProducts().filter((p) => p.status !== "concept");
-    const [family] = homeFacts(shippable, loadSite().location);
+    const [family] = homeFacts(shippable);
     expect(family!.value).toBe(countWord(shippable.length));
   });
 

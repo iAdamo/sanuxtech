@@ -9,7 +9,7 @@ import styles from "./company.module.css";
 
 export const metadata: Metadata = {
   title: "Company",
-  description: "Sanux Technologies is a product studio in Lagos. What we're for, the sectors we work in, and how we work.",
+  description: "Sanux Technologies is a product studio. What we're for, the sectors we work in, and how we work.",
   alternates: { canonical: "/company" },
 };
 
@@ -26,7 +26,7 @@ export default function CompanyPage() {
     <>
       <PageHeader
         title="A studio that makes products"
-        lead="Sanux Technologies is a small product studio in Lagos. We make our own products, give each one its own name, and keep them running. We also build for clients."
+        lead="Sanux Technologies is a small product studio. We make our own products, give each one its own name, and keep them running. We also build for clients."
       >
         <DraftNote>company copy is a first draft from the PRD, waiting on Adam&apos;s edit.</DraftNote>
       </PageHeader>

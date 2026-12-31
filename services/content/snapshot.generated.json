@@ -3,7 +3,14 @@
     "name": "Sanux",
     "legalName": "Sanux Technologies Ltd",
     "url": "https://sanuxtech.com",
-    "location": "Lagos, Nigeria",
+    "founder": {
+      "name": "Adam Babatunde Sanusi",
+      "sameAs": [
+        "https://www.linkedin.com/in/adamsanusi",
+        "https://github.com/iAdamo"
+      ]
+    },
+    "sameAs": [],
     "contactEmail": "support@sanuxtech.com",
     "contactEmailPlaceholder": false,
     "pricing": {

@@ -15,7 +15,7 @@ export function SiteFooter({ site, products, labVisible }: { site: SiteSettings;
           <Logo />
           <p className={styles.line}>The studio behind the products below.</p>
           <p className="meta">
-            {site.legalName}, {site.location}
+            {site.legalName}
           </p>
         </div>
 
@@ -57,7 +57,7 @@ export function SiteFooter({ site, products, labVisible }: { site: SiteSettings;
       </div>
       <div className={`container ${styles.base}`}>
         <p className="meta">
-          © {year} {site.legalName}, {site.location}.
+          © {year} {site.legalName}.
         </p>
       </div>
     </footer>

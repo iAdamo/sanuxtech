@@ -13,7 +13,7 @@ export function countWord(n: number): string {
  * The trust strip on the home page. Every figure is counted from content, so
  * it can never claim more than the site shows. No invented clients or numbers.
  */
-export function homeFacts(products: { status: ProductStatus }[], location: string): Fact[] {
+export function homeFacts(products: { status: ProductStatus }[]): Fact[] {
   const count = (s: ProductStatus) => products.filter((p) => p.status === s).length;
   const inUse = count("live") + count("beta");
   const coming = count("coming-soon") + count("building");
@@ -22,6 +22,5 @@ export function homeFacts(products: { status: ProductStatus }[], location: strin
   ];
   if (inUse > 0) facts.push({ value: countWord(inUse), label: "you can use today" });
   if (coming > 0) facts.push({ value: countWord(coming), label: "on the way" });
-  facts.push({ value: location.split(",")[0]!.trim(), label: "where we build" });
   return facts;
 }

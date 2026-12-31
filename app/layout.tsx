@@ -40,10 +40,10 @@ const site = getSite();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "Sanux: a studio that makes products",
+    default: "Sanux Technologies: a product studio that builds and runs software",
     template: "%s | Sanux",
   },
-  description: `Sanux Technologies is a product studio in Lagos. We make ${joinNames(getShippableProducts().map((p) => p.name))}, and we build products for clients.`,
+  description: `Sanux Technologies is a product studio. We make ${joinNames(getShippableProducts().map((p) => p.name))}, and we build products for clients.`,
   applicationName: site.name,
   openGraph: { type: "website", siteName: site.name, locale: "en_US" },
   twitter: { card: "summary_large_image" },

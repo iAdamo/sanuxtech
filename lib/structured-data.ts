@@ -16,7 +16,10 @@ export function organizationJsonLd(site: SiteSettings, products: ProductFrontmat
     alternateName: site.name,
     url: site.url,
     logo: `${site.url}/icon.svg`,
-    address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
+    sameAs: site.sameAs.length ? site.sameAs : undefined,
+    founder: site.founder
+      ? { "@type": "Person", name: site.founder.name, sameAs: site.founder.sameAs.length ? site.founder.sameAs : undefined }
+      : undefined,
     // The house of brands: each product is its own brand, owned by Sanux.
     owns: products
       .filter((p) => p.domain)
