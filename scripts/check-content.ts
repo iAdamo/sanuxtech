@@ -9,6 +9,9 @@
 import { loadLabPosts, loadPackages, loadProducts, loadSectors, loadSite, ContentError } from "../services/content/load.ts";
 import { contrastRatio, AA_TEXT } from "../services/design/contrast.ts";
 import { phoneShot } from "../lib/media.ts";
+import { imageSize } from "../services/content/image-size.ts";
+import fs from "node:fs";
+import path from "node:path";
 
 const launch = process.argv.includes("--launch");
 const problems: string[] = [];
@@ -26,6 +29,23 @@ try {
     const ratio = contrastRatio(p.brand.color, p.brand.onColor);
     if (ratio < AA_TEXT) {
       problems.push(`content/products/${p.slug}.mdx: brand.onColor on brand.color is ${ratio.toFixed(2)}:1, needs ${AA_TEXT}:1`);
+    }
+  }
+
+  // Every product image must exist in public/ at the size its frontmatter declares.
+  for (const p of products) {
+    for (const m of p.media) {
+      const file = path.join(process.cwd(), "public", m.src);
+      if (!fs.existsSync(file)) {
+        problems.push(`content/products/${p.slug}.mdx: media ${m.src} is not in public/`);
+        continue;
+      }
+      const size = imageSize(fs.readFileSync(file));
+      if (!size || size.width !== m.width || size.height !== m.height) {
+        problems.push(
+          `content/products/${p.slug}.mdx: ${m.src} is ${size ? `${size.width}x${size.height}` : "unreadable"}, frontmatter says ${m.width}x${m.height}`,
+        );
+      }
     }
   }
 

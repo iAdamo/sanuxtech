@@ -37,7 +37,14 @@
         "onColor": "#DEAE60",
         "placeholder": false
       },
-      "media": [],
+      "media": [
+        {
+          "src": "/products/companiescenter/phone.webp",
+          "alt": "CompaniesCenter on a phone: search for home service pros by service and location",
+          "width": 600,
+          "height": 1164
+        }
+      ],
       "draftCopy": true
     },
     {
@@ -69,7 +76,14 @@
         "onColor": "#FFFFFF",
         "placeholder": true
       },
-      "media": [],
+      "media": [
+        {
+          "src": "/products/rada/phone.webp",
+          "alt": "Rada on a phone: the home screen with emergency help, safety guides and a Call 112 button",
+          "width": 600,
+          "height": 1279
+        }
+      ],
       "draftCopy": true
     },
     {

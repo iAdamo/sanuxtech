@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrandTile } from "@/components/BrandTile";
 import { DeviceFrame } from "@/components/DeviceFrame";
+import { phoneShot } from "@/lib/media";
 import { StatusBadge } from "@/components/StatusBadge";
 import { OutboundLink } from "@/components/OutboundLink";
 import { CaptureForm } from "@/components/CaptureForm";
@@ -51,6 +52,9 @@ export default async function ProductPage({ params }: Props) {
   const others = getShippableProducts().filter((p) => p.slug !== product.slug);
   const related = [...others.filter((p) => p.sector === product.sector), ...others.filter((p) => p.sector !== product.sector)].slice(0, 3);
   const pageUrl = `${siteUrl()}/products/${product.slug}`;
+  // The phone screenshot already shows in the hero, so the proof section gets the rest.
+  const shot = phoneShot(product.media);
+  const proof = product.media.filter((m) => m !== shot);
 
   return (
     <article
@@ -134,9 +138,9 @@ export default async function ProductPage({ params }: Props) {
         </dl>
       </div>
 
-      {product.media.length > 0 ? (
+      {proof.length > 0 ? (
         <section className={`container ${styles.proof}`} aria-label={`${product.name} screenshots`}>
-          {product.media.map((m) => (
+          {proof.map((m) => (
             <figure key={m.src} className={styles.figure}>
               <Image src={m.src} alt={m.alt} width={m.width} height={m.height} sizes="(min-width: 76rem) 76rem, 100vw" />
             </figure>
